@@ -1,0 +1,133 @@
+{
+  "name": "Lexi Beam",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "grammar",
+      "responsibility": "转导器结构、成本空间及可达路径",
+      "paths": [
+        "lexibeam/arc.py",
+        "lexibeam/grammar.py",
+        "lexibeam/costs.py",
+        "lexibeam/reachable.py",
+        "lexibeam/coverage.py",
+        "lexibeam/lookahead.py"
+      ]
+    },
+    {
+      "id": "decode",
+      "responsibility": "静音闭包、声学帧扩展、剪枝和终态选择",
+      "paths": [
+        "lexibeam/advance.py",
+        "lexibeam/beam.py",
+        "lexibeam/emissions.py",
+        "lexibeam/epsilon.py",
+        "lexibeam/frontier.py",
+        "lexibeam/ranking.py",
+        "lexibeam/step.py",
+        "lexibeam/finalize.py",
+        "lexibeam/oracle.py"
+      ]
+    },
+    {
+      "id": "transcript",
+      "responsibility": "路径轨迹、文字约束与批量候选",
+      "paths": [
+        "lexibeam/audit.py",
+        "lexibeam/batch.py",
+        "lexibeam/constraints.py",
+        "lexibeam/observation.py",
+        "lexibeam/trail.py",
+        "lexibeam/transcript.py"
+      ]
+    },
+    {
+      "id": "stream",
+      "responsibility": "更新流会话、提交前缀并管理可修订帧",
+      "paths": [
+        "lexibeam/agreement.py",
+        "lexibeam/commit.py",
+        "lexibeam/limits.py",
+        "lexibeam/partition.py",
+        "lexibeam/patch.py",
+        "lexibeam/room.py",
+        "lexibeam/session.py",
+        "lexibeam/state.py",
+        "lexibeam/status.py",
+        "lexibeam/work.py"
+      ]
+    },
+    {
+      "id": "interface",
+      "responsibility": "解码公共接口和错误类型",
+      "paths": [
+        "lexibeam/__init__.py",
+        "lexibeam/errors.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "revision",
+      "name": "已提交前缀后的转写改写",
+      "entry": "Stream.replace / decode",
+      "module_ids": [
+        "grammar",
+        "decode",
+        "transcript",
+        "stream"
+      ],
+      "steps": [
+        "从 Stream.replace / decode 进入示例场景",
+        "在运行后对照结果与边界：替换帧后首选从 robot advance 变成 robot turn；非法改写原子回退"
+      ],
+      "success": "替换帧后首选从 robot advance 变成 robot turn；非法改写原子回退",
+      "failure": "无法形成候选时保持上次有效会话",
+      "verification": "python3 -B -m examples.late_lattice"
+    },
+    {
+      "id": "ending",
+      "name": "终态验证与不同束宽",
+      "entry": "decode / compare_beam",
+      "module_ids": [
+        "grammar",
+        "decode",
+        "transcript"
+      ],
+      "steps": [
+        "从 decode / compare_beam 进入示例场景",
+        "在运行后对照结果与边界：无剪枝搜索保留最终可接受路径，有限束宽的候选召回率为 0.5"
+      ],
+      "success": "无剪枝搜索保留最终可接受路径，有限束宽的候选召回率为 0.5",
+      "failure": "束宽过小可能丢弃终态路径",
+      "verification": "python3 -B -m examples.closure_cases ending"
+    },
+    {
+      "id": "ceiling",
+      "name": "无界输入迭代器与窗口进度",
+      "entry": "Stream",
+      "module_ids": [
+        "grammar",
+        "decode",
+        "transcript",
+        "stream"
+      ],
+      "steps": [
+        "从 Stream 进入示例场景",
+        "在运行后对照结果与边界：拒绝超限批次后进度仍为 0，逐帧提交后产出 10 个 tick"
+      ],
+      "success": "拒绝超限批次后进度仍为 0，逐帧提交后产出 10 个 tick",
+      "failure": "超过会话编辑窗即可停止消耗输入",
+      "verification": "python3 -B -m examples.closure_cases ceiling"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "转导器结构、成本空间及可达路径",
+      "静音闭包、声学帧扩展、剪枝和终态选择",
+      "路径轨迹、文字约束与批量候选",
+      "更新流会话、提交前缀并管理可修订帧",
+      "解码公共接口和错误类型"
+    ]
+  }
+}

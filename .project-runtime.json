@@ -1,0 +1,24 @@
+{
+  "language": "Python 3.11.2",
+  "platform": "Linux",
+  "project_shape": "library",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q lexibeam examples",
+  "workflow_checks": [
+    {
+      "workflow_id": "revision",
+      "command": "python3 -B -m examples.late_lattice"
+    },
+    {
+      "workflow_id": "ending",
+      "command": "python3 -B -m examples.closure_cases ending"
+    },
+    {
+      "workflow_id": "ceiling",
+      "command": "python3 -B -m examples.closure_cases ceiling"
+    }
+  ]
+}

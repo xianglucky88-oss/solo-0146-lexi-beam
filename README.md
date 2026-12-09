@@ -16,5 +16,6 @@ python3 -B -m examples.late_lattice
 | 已提交前缀后的转写改写 | `python3 -B -m examples.late_lattice` | 替换帧后首选从 robot advance 变成 robot turn；非法改写原子回退 |
 | 终态验证与不同束宽 | `python3 -B -m examples.closure_cases ending` | 无剪枝搜索保留最终可接受路径，有限束宽的候选召回率为 0.5 |
 | 无界输入迭代器与窗口进度 | `python3 -B -m examples.closure_cases ceiling` | 拒绝超限批次后进度仍为 0，逐帧提交后产出 10 个 tick |
+| 双端录音的复诵口令对账 | `python3 -B -m examples.recitation` | 两端 1-best 不一致时仍给出合计代价最低的共同口令与各自可回放对齐；无共同转写明确报告；分批与送达顺序不影响结果 |
 
 [生产模块和维护边界](PROJECT_SPEC.md)

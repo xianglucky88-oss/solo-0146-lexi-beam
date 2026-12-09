@@ -58,6 +58,15 @@
       ]
     },
     {
+      "id": "recitation",
+      "responsibility": "端侧词图抽取、双端共同转写对账与批量复诵校验",
+      "paths": [
+        "lexibeam/lattice.py",
+        "lexibeam/reconcile.py",
+        "lexibeam/recitation.py"
+      ]
+    },
+    {
       "id": "interface",
       "responsibility": "解码公共接口和错误类型",
       "paths": [
@@ -119,6 +128,24 @@
       "success": "拒绝超限批次后进度仍为 0，逐帧提交后产出 10 个 tick",
       "failure": "超过会话编辑窗即可停止消耗输入",
       "verification": "python3 -B -m examples.closure_cases ceiling"
+    },
+    {
+      "id": "recitation",
+      "name": "双端录音的复诵口令对账",
+      "entry": "extract_lattice / reconcile_batch",
+      "module_ids": [
+        "grammar",
+        "decode",
+        "transcript",
+        "recitation"
+      ],
+      "steps": [
+        "从 extract_lattice / reconcile_batch 进入示例场景",
+        "在运行后对照结果与边界：两端 1-best 不一致时仍给出合计代价最低的共同口令与各自可回放对齐；无共同转写明确报告；分批与送达顺序不影响结果"
+      ],
+      "success": "两端 1-best 不一致时仍给出合计代价最低的共同口令与各自可回放对齐；无共同转写明确报告；分批与送达顺序不影响结果",
+      "failure": "积图状态超过上限时显式报错而非近似",
+      "verification": "python3 -B -m examples.recitation"
     }
   ],
   "complexity": {
@@ -127,6 +154,7 @@
       "静音闭包、声学帧扩展、剪枝和终态选择",
       "路径轨迹、文字约束与批量候选",
       "更新流会话、提交前缀并管理可修订帧",
+      "端侧词图抽取、双端共同转写对账与批量复诵校验",
       "解码公共接口和错误类型"
     ]
   }

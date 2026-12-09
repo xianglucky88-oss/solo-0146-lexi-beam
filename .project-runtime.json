@@ -19,6 +19,10 @@
     {
       "workflow_id": "ceiling",
       "command": "python3 -B -m examples.closure_cases ceiling"
+    },
+    {
+      "workflow_id": "recitation",
+      "command": "python3 -B -m examples.recitation"
     }
   ]
 }

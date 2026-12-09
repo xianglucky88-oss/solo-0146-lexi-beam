@@ -6,3 +6,9 @@ class DeadFrontier(ValueError):
 
 class Incomplete(ValueError):
     pass
+
+
+class ProductOverflow(RuntimeError):
+    def __init__(self, limit):
+        self.limit = limit
+        super().__init__(f'product graph exceeds the state limit of {limit}')

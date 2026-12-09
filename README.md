@@ -11,13 +11,6 @@ python3 -m compileall -q lexibeam examples
 python3 -B -m examples.late_lattice
 ```
 
-也可构建容器。构建时会核对 Python 版本并编译源码，容器的默认命令会运行同一个示例。
-
-```sh
-docker build -t lexibeam .
-docker run --rm --network none lexibeam
-```
-
 | 场景 | 命令 | 核对结果 |
 | --- | --- | --- |
 | 已提交前缀后的转写改写 | `python3 -B -m examples.late_lattice` | 替换帧后首选从 robot advance 变成 robot turn；非法改写原子回退 |

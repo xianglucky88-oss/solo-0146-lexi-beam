@@ -11,6 +11,7 @@
 | `grammar` | 转导器结构、成本空间及可达路径 | `arc`, `grammar`, `costs`, `reachable`, `coverage`, `lookahead` |
 | `decode` | 静音闭包、声学帧扩展、剪枝和终态选择 | `advance`, `beam`, `emissions`, `epsilon`, `frontier`, `ranking`, `step`, `finalize`, `oracle` |
 | `transcript` | 路径轨迹、文字约束与批量候选 | `audit`, `batch`, `constraints`, `observation`, `trail`, `transcript` |
+| `calibration` | 词级编辑距离、整批损失/弧代价梯度、顺序无关的流式聚合与工作端边界 | `editdist`, `calibration`, `graphcal` |
 | `stream` | 更新流会话、提交前缀并管理可修订帧 | `agreement`, `commit`, `limits`, `partition`, `patch`, `room`, `session`, `state`, `status`, `work` |
 | `interface` | 解码公共接口和错误类型 | `__init__`, `errors` |
 

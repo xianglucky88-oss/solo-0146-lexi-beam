@@ -13,6 +13,7 @@
 | `transcript` | 路径轨迹、文字约束与批量候选 | `audit`, `batch`, `constraints`, `observation`, `trail`, `transcript` |
 | `stream` | 更新流会话、提交前缀并管理可修订帧 | `agreement`, `commit`, `limits`, `partition`, `patch`, `room`, `session`, `state`, `status`, `work` |
 | `interface` | 解码公共接口和错误类型 | `__init__`, `errors` |
+| `distributed` | 按语法状态分片的外存分布式解码 | `distributed/` 下 `shard`, `worker`, `coordinator`, `spill`, `records`, `job`, `process`, `reference` |
 
 ## 运行契约
 
@@ -23,5 +24,7 @@
 ## 范围
 
 闭包支持非负代价静音弧。束宽含近似剪枝，有限束可能剪掉此后才能完成的路径。不剪枝的参考求解在歧义图中可能指数增长。帧修订窗有上限，已提交文字和可审计路径仍随会话增长。输入直接提供声学代价。
+
+分布式解码按语法状态分片，弧随源状态归属且保留全局弧 id；工作端只能访问自己的分片与链日志。跨片静音闭包以屏障松弛到不动点，候选经外存有序 run 归约，常驻内存受 `MemoryBudget` 约束。`(cost, words, state)` 并列时用完整 `(frame, 全局弧 id)` 步骤做与分片无关的规范决胜；无并列时与单机解码逐位一致。单条录音失败以 `RecordingResult` 显式返回，不中断整批。
 
 支持 Linux 上的 Python 3.11.2。示例使用固定输入并检查结果，便于跨架构重复执行。
